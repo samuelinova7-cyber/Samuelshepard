@@ -46,7 +46,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#0A0505]/75 shadow-[0_6px_28px_rgba(255,16,16,0.12)] backdrop-blur-[18px]">
+    <header className="border-b border-white/15 bg-[#0A0505]/85 backdrop-blur-[18px]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <a
           href="#inicio"

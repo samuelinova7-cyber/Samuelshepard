@@ -11,13 +11,13 @@
     font-family: var(--font-sans);
     background-color: #030303;
     color: #f1f1f1;
-    scroll-padding-top: 5.5rem;
-    overflow-x: hidden;
+    scroll-padding-top: 8.5rem;
+    overflow-x: clip;
   }
 
   body {
     background-color: #030303;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -189,10 +189,27 @@
     inset 0 0 18px rgba(255, 194, 71, 0.25);
 }
 
+@keyframes timerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 14px rgba(255, 16, 16, 0.45);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px rgba(255, 32, 32, 0.8);
+  }
+}
+
+.timer-pulse {
+  animation: timerPulse 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-red-wave,
   .animate-float,
-  .animate-marquee-x {
+  .animate-marquee-x,
+  .timer-pulse {
     animation: none;
   }
   .btn-neon-red,
