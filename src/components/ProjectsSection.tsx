@@ -33,11 +33,24 @@ export function ProjectsSection({ onRequestSimilarProject }: ProjectsSectionProp
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [brokenVideos, setBrokenVideos] = useState<Record<string, boolean>>({});
   const carouselRef = useRef<HTMLDivElement | null>(null);
+  const exactScrollRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const isFocusedRef = useRef(false);
+  const manualPauseUntilRef = useRef(0);
 
   const filteredProjects =
     selectedCategory === 'Todos'
       ? PROJECTS_LIST
       : PROJECTS_LIST.filter((p) => p.category === selectedCategory);
+
+  const shouldLoop = filteredProjects.length > 1;
+  const displayedProjects = shouldLoop
+    ? [
+        ...filteredProjects.map((project) => ({ project, copyIndex: 0 })),
+        ...filteredProjects.map((project) => ({ project, copyIndex: 1 })),
+      ]
+    : filteredProjects.map((project) => ({ project, copyIndex: 0 }));
 
   useEffect(() => {
     if (!activeProject) return;
@@ -50,11 +63,76 @@ export function ProjectsSection({ onRequestSimilarProject }: ProjectsSectionProp
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeProject]);
 
+  useEffect(() => {
+    const container = carouselRef.current;
+    if (!container || !shouldLoop) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    exactScrollRef.current = container.scrollLeft;
+    let rafId = 0;
+    let lastTimestamp = 0;
+    const speedPxPerSec = 52;
+
+    const tick = (timestamp: number) => {
+      if (!lastTimestamp) {
+        lastTimestamp = timestamp;
+      }
+      const deltaSeconds = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+      lastTimestamp = timestamp;
+
+      const isManualPause = performance.now() < manualPauseUntilRef.current;
+      const isPaused =
+        isHoveredRef.current ||
+        isTouchingRef.current ||
+        isFocusedRef.current ||
+        Boolean(activeProject) ||
+        isManualPause;
+
+      if (!isPaused) {
+        const halfScrollWidth = container.scrollWidth / 2;
+        if (halfScrollWidth > 0) {
+          // Keep fractional accumulator synced if user scrolled manually
+          if (Math.abs(container.scrollLeft - exactScrollRef.current) > 3) {
+            exactScrollRef.current = container.scrollLeft;
+          }
+
+          exactScrollRef.current += speedPxPerSec * deltaSeconds;
+          if (exactScrollRef.current >= halfScrollWidth) {
+            exactScrollRef.current -= halfScrollWidth;
+          }
+          container.scrollLeft = exactScrollRef.current;
+        }
+      } else {
+        exactScrollRef.current = container.scrollLeft;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [shouldLoop, selectedCategory, activeProject]);
+
   const scrollCarousel = (direction: 'left' | 'right') => {
     playClickSound();
     const container = carouselRef.current;
     if (!container) return;
+
+    manualPauseUntilRef.current = performance.now() + 900;
     const distance = Math.max(container.clientWidth * 0.78, 320);
+
+    if (shouldLoop && direction === 'left' && container.scrollLeft < distance) {
+      const halfWidth = container.scrollWidth / 2;
+      if (halfWidth > 0) {
+        container.scrollLeft += halfWidth;
+        exactScrollRef.current = container.scrollLeft;
+      }
+    }
+
     container.scrollBy({
       left: direction === 'left' ? -distance : distance,
       behavior: 'smooth',
@@ -115,8 +193,9 @@ export function ProjectsSection({ onRequestSimilarProject }: ProjectsSectionProp
                 onClick={() => {
                   playClickSound();
                   setSelectedCategory(category);
+                  exactScrollRef.current = 0;
                   if (carouselRef.current) {
-                    carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+                    carouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
                   }
                 }}
                 className={`flex-1 cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2020] whitespace-nowrap shrink-0 sm:flex-initial ${
@@ -133,17 +212,36 @@ export function ProjectsSection({ onRequestSimilarProject }: ProjectsSectionProp
 
         <div
           ref={carouselRef}
-          className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-color:rgba(255,32,32,0.45)_transparent] [scrollbar-width:thin]"
+          onMouseEnter={() => {
+            isHoveredRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isHoveredRef.current = false;
+          }}
+          onTouchStart={() => {
+            isTouchingRef.current = true;
+          }}
+          onTouchEnd={() => {
+            isTouchingRef.current = false;
+            manualPauseUntilRef.current = performance.now() + 1400;
+          }}
+          onFocusCapture={() => {
+            isFocusedRef.current = true;
+          }}
+          onBlurCapture={() => {
+            isFocusedRef.current = false;
+          }}
+          className="mt-8 flex gap-6 overflow-x-auto pb-4 [scrollbar-color:rgba(255,32,32,0.45)_transparent] [scrollbar-width:thin]"
         >
-          {filteredProjects.map((project) => {
+          {displayedProjects.map(({ project, copyIndex }) => {
             const isImageBroken = Boolean(brokenImages[project.id]);
             const isVideoBroken = Boolean(brokenVideos[project.id]);
             const showVideo = Boolean(project.videoUrl && !isVideoBroken);
 
             return (
               <article
-                key={project.id}
-                className="glass-panel-red card-bottom-red-glow group flex w-[88vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl p-4 transition-all duration-200 hover:border-[#FF2020] hover:shadow-[0_0_36px_rgba(255,16,16,0.3)] sm:w-[440px] lg:w-[490px]"
+                key={`${project.id}-${copyIndex}`}
+                className="glass-panel-red card-bottom-red-glow group flex w-[88vw] shrink-0 flex-col justify-between overflow-hidden rounded-2xl p-4 transition-all duration-200 hover:border-[#FF2020] hover:shadow-[0_0_36px_rgba(255,16,16,0.3)] sm:w-[440px] lg:w-[490px]"
               >
                 <div>
                   <div

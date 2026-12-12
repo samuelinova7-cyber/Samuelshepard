@@ -12,7 +12,7 @@ import { QuoteSection } from './components/QuoteSection';
 import { ServicesSection } from './components/ServicesSection';
 import { StatsSection } from './components/StatsSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { playClickSound, playHoverSound } from './utils/soundEffects';
+import { initSoundEffects, playClickSound, playHoverSound } from './utils/soundEffects';
 
 export default function App() {
   const [preselectedInterest, setPreselectedInterest] = useState<string | undefined>(undefined);
@@ -40,6 +40,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const cleanupAudioInit = initSoundEffects();
     let lastHoveredEl: EventTarget | null = null;
 
     const handlePointerOver = (event: PointerEvent) => {
@@ -62,6 +63,7 @@ export default function App() {
     document.addEventListener('pointerover', handlePointerOver, { passive: true });
     document.addEventListener('click', handleClick, { passive: true });
     return () => {
+      cleanupAudioInit();
       document.removeEventListener('pointerover', handlePointerOver);
       document.removeEventListener('click', handleClick);
     };

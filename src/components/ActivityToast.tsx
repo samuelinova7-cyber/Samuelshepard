@@ -52,7 +52,7 @@ export function ActivityToast() {
     setMuted(nextMuted);
     setSoundMuted(nextMuted);
     if (!nextMuted) {
-      playPopSound();
+      playPopSound(true);
     }
   };
 
