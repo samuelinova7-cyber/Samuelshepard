@@ -84,12 +84,13 @@ export const MANIFESTO_IMAGES = [
 ];
 
 export const PORTRAIT_IMAGE = STRATEGIST_PORTRAIT_URL;
+export const WHATSAPP_NUMBER = '5541998009320';
 export const CONTACT_EMAIL = 'samuel.px.fragoso@gmail.com';
-export const CONTACT_PHONE_DISPLAY = 'Atendimento direto via WhatsApp';
+export const CONTACT_PHONE_DISPLAY = '(41) 9 9800-9320';
 export const CONTACT_LOCATION = 'Maceió / Alagoas · Atendimento Brasil e Exterior';
 
 export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export const HERO_DEFAULT_WHATSAPP_MESSAGE =

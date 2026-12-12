@@ -3,6 +3,7 @@ import { ArrowRight, Check, Copy, MessageCircle, Rocket } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
   HERO_DEFAULT_WHATSAPP_MESSAGE,
 } from '../data/portfolioData';
 import { playSuccessSound } from '../utils/soundEffects';
@@ -156,6 +157,17 @@ export function QuoteSection({ preselectedInterest }: QuoteSectionProps) {
             </div>
 
             <div className="mt-8 space-y-4 border-t border-white/15 pt-6">
+              <div>
+                <p className="text-xs font-semibold text-[#FFC247]">WhatsApp de orçamentos</p>
+                <a
+                  href={buildWhatsAppUrl(HERO_DEFAULT_WHATSAPP_MESSAGE)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-block text-sm font-medium text-white transition-colors hover:text-[#FF2020]"
+                >
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
+              </div>
               <div>
                 <p className="text-xs font-semibold text-[#FFC247]">E-mail profissional</p>
                 <a

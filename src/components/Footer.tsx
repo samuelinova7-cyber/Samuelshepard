@@ -79,7 +79,14 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-2.5 text-sm text-[#F1F1F1]">
               <Phone className="h-4 w-4 shrink-0 text-[#FF2020]" aria-hidden="true" />
-              <span>{CONTACT_PHONE_DISPLAY}</span>
+              <a
+                href={buildWhatsAppUrl(HERO_DEFAULT_WHATSAPP_MESSAGE)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#FF2020]"
+              >
+                {CONTACT_PHONE_DISPLAY}
+              </a>
             </div>
             <div className="flex items-center gap-2.5 text-sm text-[#F1F1F1]">
               <Mail className="h-4 w-4 shrink-0 text-[#FF2020]" aria-hidden="true" />
