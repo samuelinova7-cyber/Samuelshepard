@@ -58,6 +58,8 @@ export const BRAND_LOGO_URL =
   'https://res.cloudinary.com/ht6dpijm/image/upload/v1797096623/Duck-ai-image-2026-12-12-17-29.jpg';
 export const HERO_VIDEO_URL =
   'https://res.cloudinary.com/ht6dpijm/video/upload/v1797096629/Animate_logo_with_metallic_texture_e80a0a96.mp4';
+export const NEXT_LEVEL_VIDEO_URL =
+  'https://res.cloudinary.com/oqklfye9/video/upload/v1797194619/anime_isso_e_nao_mude_c58cfa75.mp4';
 export const STRATEGIST_PORTRAIT_URL =
   'https://res.cloudinary.com/ht6dpijm/image/upload/v1797097180/WhatsApp_Image_2026-08-26_at_9.24.17_PM.jpg';
 export const MANIFESTO_IMAGES = [

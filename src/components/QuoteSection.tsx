@@ -5,6 +5,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   HERO_DEFAULT_WHATSAPP_MESSAGE,
+  NEXT_LEVEL_VIDEO_URL,
 } from '../data/portfolioData';
 import { playSuccessSound } from '../utils/soundEffects';
 
@@ -39,6 +40,7 @@ export function QuoteSection({ preselectedInterest }: QuoteSectionProps) {
   const [errorMessage, setErrorMessage] = useState('');
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [bannerVideoError, setBannerVideoError] = useState(false);
 
   useEffect(() => {
     if (!preselectedInterest) return;
@@ -108,36 +110,66 @@ export function QuoteSection({ preselectedInterest }: QuoteSectionProps) {
   return (
     <section id="contato" className="relative py-14 sm:py-22">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel-red card-bottom-red-glow relative overflow-hidden rounded-3xl p-8 text-center sm:p-12 lg:p-14">
+        <div className="glass-panel-red card-bottom-red-glow relative overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-60 w-96 -translate-x-1/2 rounded-full bg-[#FF1010]/25 blur-[95px]"
           />
 
-          <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FF2020]/70 bg-[#FF1010]/20 shadow-[0_0_28px_rgba(255,16,16,0.5)]">
-              <Rocket className="h-8 w-8 text-[#FF2020]" aria-hidden="true" />
+          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FF2020]/70 bg-[#FF1010]/20 shadow-[0_0_28px_rgba(255,16,16,0.5)]">
+                <Rocket className="h-7 w-7 text-[#FF2020]" aria-hidden="true" />
+              </div>
+
+              <h2 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+                PRONTO PARA LEVAR SEU NEGÓCIO PARA O{' '}
+                <span className="text-[#FF2020] red-text-glow">PRÓXIMO NÍVEL?</span>
+              </h2>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F1F1F1]">
+                Fale agora mesmo e receba uma proposta personalizada!
+              </p>
+
+              <a
+                href={buildWhatsAppUrl(HERO_DEFAULT_WHATSAPP_MESSAGE)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-neon-red mt-7 inline-flex min-h-[54px] items-center justify-center gap-3 rounded-xl px-8 py-4 text-sm font-extrabold tracking-wide text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2020] whitespace-nowrap sm:text-base"
+              >
+                <MessageCircle className="h-5 w-5 text-white" aria-hidden="true" />
+                FALAR NO WHATSAPP
+                <ArrowRight className="h-5 w-5 text-white" aria-hidden="true" />
+              </a>
             </div>
 
-            <h2 className="mt-6 font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-              PRONTO PARA LEVAR SEU NEGÓCIO PARA O{' '}
-              <span className="text-[#FF2020] red-text-glow">PRÓXIMO NÍVEL?</span>
-            </h2>
-
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#F1F1F1]">
-              Fale agora mesmo e receba uma proposta personalizada!
-            </p>
-
-            <a
-              href={buildWhatsAppUrl(HERO_DEFAULT_WHATSAPP_MESSAGE)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-neon-red mt-8 inline-flex min-h-[54px] items-center justify-center gap-3 rounded-xl px-8 py-4 text-sm font-extrabold tracking-wide text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2020] whitespace-nowrap sm:text-base"
-            >
-              <MessageCircle className="h-5 w-5 text-white" aria-hidden="true" />
-              FALAR NO WHATSAPP
-              <ArrowRight className="h-5 w-5 text-white" aria-hidden="true" />
-            </a>
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#FF2020]/50 bg-[#080808] shadow-[0_0_32px_rgba(255,16,16,0.28)]">
+                {!bannerVideoError ? (
+                  <video
+                    src={NEXT_LEVEL_VIDEO_URL}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="auto"
+                    onError={() => setBannerVideoError(true)}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#190808] to-[#050505] p-6 text-center">
+                    <Rocket className="h-10 w-10 text-[#FF2020]" aria-hidden="true" />
+                    <p className="mt-3 font-display text-lg font-extrabold text-white">
+                      Samuel Shepard · Marketing Digital
+                    </p>
+                  </div>
+                )}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030303]/45 via-transparent to-transparent"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
