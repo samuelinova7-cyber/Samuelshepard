@@ -121,6 +121,12 @@ export function Footer() {
                 <a href="#depoimentos" className="transition-colors hover:text-white">
                   Depoimentos
                 </a>
+                <a
+                  href="#como-ganhar-dinheiro"
+                  className="font-semibold text-[#F5C451] transition-colors hover:text-[#FFE29A]"
+                >
+                  Como Ganhar Dinheiro
+                </a>
                 <a href="#contato" className="transition-colors hover:text-white">
                   Contato
                 </a>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityToast } from './components/ActivityToast';
+import { AiSitesLeadModal } from './components/AiSitesLeadModal';
+import { ComoGanharDinheiroSection } from './components/ComoGanharDinheiroSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -14,8 +16,12 @@ import { StatsSection } from './components/StatsSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { initSoundEffects, playClickSound, playHoverSound } from './utils/soundEffects';
 
+const POPUP_SESSION_KEY = 'shepard_ai_sites_popup_shown';
+
 export default function App() {
   const [preselectedInterest, setPreselectedInterest] = useState<string | undefined>(undefined);
+  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const [aiSitesActive, setAiSitesActive] = useState(false);
   const topBarRef = useRef<HTMLDivElement | null>(null);
   const [topBarHeight, setTopBarHeight] = useState(118);
 
@@ -69,7 +75,30 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    let alreadyShown = false;
+    try {
+      alreadyShown = window.sessionStorage.getItem(POPUP_SESSION_KEY) === 'true';
+    } catch {
+      alreadyShown = false;
+    }
+
+    if (alreadyShown) return;
+
+    const timerId = window.setTimeout(() => {
+      setIsAiModalOpen(true);
+      try {
+        window.sessionStorage.setItem(POPUP_SESSION_KEY, 'true');
+      } catch {
+        // Ignore storage restrictions
+      }
+    }, 2000);
+
+    return () => window.clearTimeout(timerId);
+  }, []);
+
   const scrollToQuote = (interest?: string) => {
+    setAiSitesActive(false);
     if (interest) {
       setPreselectedInterest(interest);
     }
@@ -77,6 +106,17 @@ export default function App() {
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const scrollToAiSites = () => {
+    setIsAiModalOpen(false);
+    setAiSitesActive(true);
+    window.setTimeout(() => {
+      const sectionEl = document.getElementById('como-ganhar-dinheiro');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
   };
 
   return (
@@ -87,7 +127,11 @@ export default function App() {
         ref={topBarRef}
         className="no-print fixed top-0 right-0 left-0 z-40 shadow-[0_8px_32px_rgba(255,16,16,0.18)]"
       >
-        <Navbar onOpenQuote={() => scrollToQuote()} />
+        <Navbar
+          onOpenQuote={() => scrollToQuote()}
+          onSelectAiSites={scrollToAiSites}
+          aiSitesActive={aiSitesActive}
+        />
         <PromoCountdownBar
           onClaimOffer={() =>
             scrollToQuote('Ecossistema Digital Completo (Google + Site + Instagram + Avaliações)')
@@ -105,11 +149,18 @@ export default function App() {
           <StatsSection />
           <ProjectsSection onRequestSimilarProject={(projectTitle) => scrollToQuote(projectTitle)} />
           <TestimonialsSection onRequestQuote={() => scrollToQuote()} />
+          <ComoGanharDinheiroSection onOpenLeadModal={() => setIsAiModalOpen(true)} />
           <QuoteSection preselectedInterest={preselectedInterest} />
         </main>
 
         <Footer />
       </div>
+
+      <AiSitesLeadModal
+        isOpen={isAiModalOpen}
+        onClose={() => setIsAiModalOpen(false)}
+        onGoToSection={scrollToAiSites}
+      />
 
       <ActivityToast />
       <FloatingWhatsApp />

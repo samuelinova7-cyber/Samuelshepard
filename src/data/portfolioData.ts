@@ -98,6 +98,105 @@ export function buildWhatsAppUrl(message: string): string {
 export const HERO_DEFAULT_WHATSAPP_MESSAGE =
   'Olá Samuel Shepard! Visitei seu portfólio e gostaria de solicitar uma proposta personalizada para fortalecer a presença digital da minha empresa.';
 
+export const AI_SITES_VIDEO_URL =
+  'https://res.cloudinary.com/ojr5viii/video/upload/v1798606036/Adicionar_dinheiro_na_imagem_9307b929.mp4';
+
+export const AI_SITES_MODAL_IMAGE_URL =
+  '/src/assets/images/ai_sites_money_machine_1798606732316.jpg';
+
+export const AI_SITES_SOCIAL_PROOF_IMAGES = [
+  {
+    id: 'ai-proof-1',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606061/WhatsApp_Image_2026-12-30_at_01.33.46.jpg',
+    alt: 'Comprovante de resultado e feedback de aluno criando sites com IA',
+  },
+  {
+    id: 'ai-proof-2',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606061/WhatsApp_Image_2026-12-30_at_01.36.05.jpg',
+    alt: 'Prova social real sobre venda de sites profissionais feitos com IA',
+  },
+  {
+    id: 'ai-proof-3',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606061/WhatsApp_Image_2026-12-30_at_01.34.09.jpg',
+    alt: 'Depoimento sobre renda gerada com páginas e sites criados com inteligência artificial',
+  },
+  {
+    id: 'ai-proof-4',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606061/WhatsApp_Image_2026-12-30_at_01.37.39.jpg',
+    alt: 'Resultado compartilhado no WhatsApp de venda de site com IA',
+  },
+  {
+    id: 'ai-proof-5',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606061/WhatsApp_Image_2026-12-30_at_01.35.13.jpg',
+    alt: 'Feedback real sobre o método prático de criação e venda de sites com IA',
+  },
+  {
+    id: 'ai-proof-6',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606060/WhatsApp_Image_2026-12-30_at_01.37.39_2.jpg',
+    alt: 'Mensagem de aluno celebrando faturamento com AI Sites',
+  },
+  {
+    id: 'ai-proof-7',
+    src: 'https://res.cloudinary.com/ojr5viii/image/upload/v1798606060/WhatsApp_Image_2026-12-30_at_01.37.39_1.jpg',
+    alt: 'Registro de resultado real criando sites profissionais pelo celular ou notebook',
+  },
+];
+
+export const AI_SITES_BENEFITS = [
+  {
+    id: 'zero-codigo',
+    number: '01',
+    title: 'Zero Código, 100% Visual',
+    description:
+      'Use ferramentas modernas de inteligência artificial direto do celular ou notebook para montar sites completos sem escrever uma linha de programação.',
+  },
+  {
+    id: 'design-que-vende',
+    number: '02',
+    title: 'Design Que Vende',
+    description:
+      'Estruture páginas rápidas, elegantes e preparadas para conversão, entregando aparência de grande agência para empresas locais e digitais.',
+  },
+  {
+    id: 'fechar-clientes',
+    number: '03',
+    title: 'Como Fechar Clientes',
+    description:
+      'Aprenda o caminho prático para encontrar negócios que precisam de site, apresentar o projeto pronto e fechar suas vendas pelo WhatsApp.',
+  },
+];
+
+export const AI_SITES_SCHEDULE = [
+  {
+    id: 'dias-1-2',
+    days: 'Dias 1–2',
+    title: 'Setup & Mentalidade',
+    description:
+      'Configure o ambiente gratuito no celular ou notebook, escolha as ferramentas certas de IA e entenda exatamente por que empresas locais pagam bem por um site profissional.',
+  },
+  {
+    id: 'dias-3-4',
+    days: 'Dias 3–4',
+    title: 'Criação na Prática',
+    description:
+      'Construa seu primeiro site moderno, responsivo e focado em vendas em tempo recorde usando comandos simples e revisão visual guiada.',
+  },
+  {
+    id: 'dias-5-6',
+    days: 'Dias 5–6',
+    title: 'Publicação & Vitrine',
+    description:
+      'Publique o projeto na internet com link profissional, organize sua vitrine de apresentação e deixe tudo pronto para impressionar clientes reais.',
+  },
+  {
+    id: 'dia-7',
+    days: 'Dia 7',
+    title: 'A Máquina de Vendas',
+    description:
+      'Aplique o script objetivo de abordagem, precifique seu serviço com segurança e dê o primeiro passo para fechar sua primeira venda de site.',
+  },
+];
+
 export const SERVICES_ECOSYSTEM = [
   {
     id: 'google-meu-negocio',
